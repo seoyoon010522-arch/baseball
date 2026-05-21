@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식회사 무신사 — Research Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Pretendard+Variable&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--paper:#fafaf7;--muted:#6b6b66;--line:#1a1a1a;--line-soft:#d8d6cf;--accent:#b8451f;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Georgia,serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+.page{max-width:720px;margin:0 auto;padding:64px 32px 120px;}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:48px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+.masthead .left{font-weight:500;color:var(--ink);}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px;}
+.standfirst{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.5;color:var(--muted);margin-bottom:40px;max-width:600px;}
+.byline{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);padding-bottom:32px;margin-bottom:48px;border-bottom:1px solid var(--line-soft);}
+.byline span+span::before{content:" · ";margin:0 4px;}
+.tldr{margin:0 0 56px;padding:24px 28px;border-left:2px solid var(--ink);}
+.tldr-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.tldr p{margin:0 0 8px;font-size:16px;line-height:1.55;}
+.tldr p:last-child{margin-bottom:0;}
+h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:-0.01em;margin:56px 0 20px;padding-top:24px;border-top:1px solid var(--line);}
+h2 .num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--muted);margin-right:12px;vertical-align:4px;}
+p{margin:0 0 16px;}
+.facts{display:grid;grid-template-columns:140px 1fr;gap:4px 32px;margin:32px 0 40px;padding:24px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);font-size:14px;}
+.facts dt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);padding-top:4px;}
+.facts dd{margin:0;padding-bottom:12px;border-bottom:1px dotted var(--line-soft);}
+.facts dd:last-of-type{border-bottom:none;padding-bottom:0;}
+.competitor-list{margin:0;padding:0;list-style:none;}
+.competitor-list li{padding:20px 0;border-bottom:1px solid var(--line-soft);}
+.competitor-list li:last-child{border-bottom:none;}
+.competitor-list h3{font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:600;margin:0 0 6px;}
+.competitor-list h3 .url{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);font-weight:400;margin-left:8px;text-decoration:none;}
+.competitor-list .pos{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+.competitor-list p{font-size:15px;margin:0;}
+table.opportunities{width:100%;border-collapse:collapse;margin:24px 0 40px;font-size:14px;}
+.opportunities th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px 10px 0;border-bottom:1px solid var(--line);}
+.opportunities td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.5;}
+.opportunities td:first-child{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:12px;width:28px;}
+.priority{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;padding:2px 7px;text-transform:uppercase;border:1px solid var(--ink);}
+.priority.high{background:var(--ink);color:var(--paper);}
+.priority.med{background:transparent;color:var(--ink);}
+.priority.low{background:transparent;color:var(--muted);border-color:var(--line-soft);}
+.next-action{margin:32px 0 48px;padding:28px 32px;background:var(--ink);color:var(--paper);}
+.next-action .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#999;margin-bottom:10px;}
+.next-action p{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.5;margin:0;}
+.sources{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);}
+.sources-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);margin-bottom:12px;}
+.sources ol{padding-left:20px;margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;}
+.sources ol a{color:var(--accent);text-decoration:none;word-break:break-all;}
+.colophon{margin-top:80px;padding-top:24px;border-top:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="masthead">
+    <div class="left">RESEARCH NOTE / 패션 플랫폼 및 커머스</div>
+    <div class="right">VOL.601 · 2026-05-21</div>
+  </div>
+  <div class="kicker">company · 1-page brief</div>
+  <h1>주식회사 무신사</h1>
+  <p class="standfirst">무신사는 오프라인 영토 확장과 글로벌 K-패션 플랫폼으로의 전환을 통해 단순 커머스를 넘어선 독점적 라이프스타일 생태계로 진화하고 있다.</p>
+  <div class="byline">
+    <span>Compiled by n8n research workflow</span>
+    <span>3 sources</span>
+    <span>~3 min read</span>
+  </div>
+  <div class="tldr">
+    <div class="tldr-label">TL;DR</div>
+    <p>오프라인 매장 및 글로벌 시장 확장을 통한 성장 정체기 돌파 시도.</p>
+    <p>단순 커머스에서 뷰티 및 라이프스타일 영역으로의 카테고리 다각화.</p>
+    <p>사용자 체류 시간 확보를 위한 콘텐츠 커머스 역량 강화가 핵심 과제.</p>
+  </div>
+  <h2><span class="num">01</span>회사 개요</h2>
+  <p>무신사는 대한민국 최대 규모의 온라인 패션 플랫폼으로, 트렌디한 브랜드 큐레이션과 자체 브랜드(MUSINSA STANDARD)를 통해 시장을 선도하고 있습니다. 최근에는 온·오프라인 경계를 허무는 옴니채널 전략과 글로벌 시장 진출에 박차를 가하고 있습니다.</p>
+  <dl class="facts">
+    <dt>주요 고객</dt><dd>트렌디한 패션과 브랜드를 선호하고 모바일 콘텐츠 소비에 익숙한 10대부터 30대 사이의 젊은 소비자층.</dd>
+    <dt>비즈니스 모델</dt><dd>입점 브랜드 판매 수수료, 자체 브랜드(PB) 상품 판매 매출, 그리고 플랫폼 내 광고 및 마케팅 대행 수익.</dd>
+    <dt>최근 이슈</dt><dd>오프라인 플래그십 스토어의 공격적 전국 확장과 뷰티 페스타 개최를 통한 카테고리 다변화 본격화.</dd>
+  </dl>
+  <h2><span class="num">02</span>경쟁 지형</h2>
+  <p>무신사의 경쟁 지형은 단순 의류 쇼핑몰을 넘어, 사용자의 시각적 즐거움과 탐색 시간을 점유하는 콘텐츠 및 소셜 플랫폼으로 확장되고 있습니다.</p>
+  <ol class="competitor-list">
+    <li>
+        <h3>인스타그램 (Instagram) <a href="https://www.instagram.com" class="url">↗ www.instagram.com</a></h3>
+        <div class="pos">포지셔닝 — 소셜 미디어 기반의 패션 트렌드 발견 및 인플루언서 커머스 플랫폼</div>
+        <p>사용자가 일상적으로 체류하며 자연스럽게 패션 영감을 얻고 소통하는 공간으로, 무신사 앱 외부에서 구매 여정의 시작점을 선점하고 있습니다.</p>
+      </li>
+<li>
+        <h3>유튜브 (YouTube) <a href="https://www.youtube.com" class="url">↗ www.youtube.com</a></h3>
+        <div class="pos">포지셔닝 — 비디오 콘텐츠 기반의 패션 룩북 및 스타일링 가이드 채널</div>
+        <p>패션 크리에이터들의 깊이 있는 리뷰와 스타일링 제안 영상을 통해 사용자의 고관여 탐색 시간을 대량으로 점유합니다.</p>
+      </li>
+<li>
+        <h3>핀터레스트 (Pinterest) <a href="https://www.pinterest.com" class="url">↗ www.pinterest.com</a></h3>
+        <div class="pos">포지셔닝 — 이미지 큐레이션 기반의 비주얼 스타일 탐색 플랫폼</div>
+        <p>사용자의 취향에 맞춘 무한한 이미지 피드를 제공하여 구매 목적 없이도 패션 아이디어를 수집하는 시간을 독점합니다.</p>
+      </li>
+  </ol>
+  <h2><span class="num">03</span>자동화 기회</h2>
+  <p>무신사의 방대한 패션 데이터와 콘텐츠를 LLM 및 자동화 기술과 결합하여 운영 효율성을 극대화할 수 있는 기회가 존재합니다.</p>
+  <table class="opportunities">
+    <thead><tr><th>#</th><th>영역</th><th>현재 반복 업무</th><th>자동화 가설</th><th>기대 효과</th><th>P</th></tr></thead>
+    <tbody><tr>
+        <td>01</td>
+        <td>입점 브랜드 상품 설명 및 태그 자동 생성</td>
+        <td>MD나 에디터가 수많은 입점 브랜드의 신상품 이미지를 보고 수동으로 스타일 태그를 입력하고 상세 설명을 작성하는 업무.</td>
+        <td>멀티모달 LLM을 활용하여 상품 이미지를 분석하고, 트렌디한 패션 키워드가 반영된 상품 설명문과 메타 태그를 자동으로 생성하는 파이프라인 구축.</td>
+        <td>상품 등록 대기 시간을 80% 단축하고, 일관된 고품질의 검색 메타데이터를 확보하여 검색 정확도를 향상시킵니다.</td>
+        <td><span class="priority high">High</span></td>
+      </tr>
+<tr>
+        <td>02</td>
+        <td>고객 리뷰 기반의 사이즈 및 핏 피드백 자동 요약</td>
+        <td>소비자가 수많은 텍스트 리뷰를 일일이 읽으며 본인 체형에 맞는 사이즈를 직접 분석해야 하는 불편함.</td>
+        <td>LLM 기반의 감성 분석을 통해 수천 개의 리뷰 데이터를 실시간 요약하여 '체형별 추천 사이즈 가이드'를 상품 페이지에 자동 시각화.</td>
+        <td>사이즈 고민으로 인한 구매 전환율을 15% 개선하고, 사이즈 불만에 따른 반품률을 유의미하게 감소시킵니다.</td>
+        <td><span class="priority high">High</span></td>
+      </tr>
+<tr>
+        <td>03</td>
+        <td>글로벌 진출을 위한 다국어 에디토리얼 콘텐츠 번역 및 로컬라이징</td>
+        <td>무신사 매거진 및 브랜드 스냅 등 고유의 패션 콘텐츠를 해외 현지 언어로 번역가들이 수동 번역하고 검수하는 업무.</td>
+        <td>패션 전문 용어 사전이 탑재된 LLM 번역 워크플로우를 구축하여 현지 트렌디한 톤앤매너에 맞춘 다국어 콘텐츠 자동 생성.</td>
+        <td>글로벌 콘텐츠 발행 주기를 실시간 수준으로 단축하고, 번역 및 로컬라이징 운영 비용을 60% 이상 절감합니다.</td>
+        <td><span class="priority medium">Med</span></td>
+      </tr></tbody>
+  </table>
+  <h2><span class="num">04</span>So What — 다음 행동</h2>
+  <div class="next-action">
+    <div class="label">RECOMMENDED NEXT</div>
+    <p>무신사는 글로벌 및 오프라인 확장에 대응하기 위해, 멀티모달 LLM 기반의 자동 상품 태깅 및 다국어 콘텐츠 로컬라이제이션 워크플로우를 우선적으로 도입하여 글로벌 운영 효율성을 극대화해야 합니다.</p>
+  </div>
+  <div class="sources">
+    <div class="sources-label">Sources</div>
+    <ol><li><a href="https://www.musinsa.com">https://www.musinsa.com</a></li>
+<li><a href="https://news.musinsa.com">https://news.musinsa.com</a></li>
+<li><a href="https://www.musinsastandard.com">https://www.musinsastandard.com</a></li></ol>
+  </div>
+  <div class="colophon">
+    <div>n8n // research-brief v1.2</div>
+    <div>For internal review only</div>
+  </div>
+</div>
+</body>
+</html>
